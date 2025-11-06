@@ -12,7 +12,7 @@ def toggle_task(task_info):
 		task_label.config(fg = 'grey', font = ('TkDefaultFont', 10, 'overstrike'))
 		task_info['done'] = True
 
-def add_task():
+def add_task(event = None):
 	task_text = entry.get().strip()
 	if task_text == "": return
 
@@ -42,5 +42,7 @@ entry.focus()
 
 entry.grid(row = 0, column = 0)
 add_button.grid(row = 0, column = 1, padx = 5)
+
+entry.bind("<Return>", add_task)
 
 root.mainloop()
